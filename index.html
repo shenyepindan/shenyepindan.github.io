@@ -116,6 +116,22 @@ background:var(--option-bg);color:var(--option-fg)!important;border:1px solid va
 #d .pad:has(#under) .wide{margin-top:7px}
 #d #under{margin:5px 0}
 }
+
+.cam .emptyGap{position:absolute;left:48.5%;top:32%;width:2.75%;height:12%;background:linear-gradient(90deg,#080d0b,#020403 28%,#020403 85%,#0b100e);border-radius:30%;opacity:0}
+.cam .detect{position:absolute;z-index:2;left:45%;top:31%;width:10%;height:15%;border:1px solid #e9f5d0aa;box-shadow:0 0 2px #000;opacity:0;pointer-events:none}
+.detect:after{content:attr(data-tag);position:absolute;bottom:100%;left:-1px;background:#dce7cf;color:#151c15;padding:3px 5px;font:11px monospace;white-space:nowrap}
+.cam .near{left:12%;top:70%;width:30%;height:19%}
+.cam .closer{left:6%;top:16%;width:88%;height:74%;border-color:#b9beb4aa}
+.cam .closer:after{background:#b9beb4}
+#d .proof{position:relative;overflow:hidden;background:#080c0a;isolation:isolate}
+#d .proof img{width:100%;display:block;transform:scale(1.03);transform-origin:50% 38%}
+#d .proof small{position:absolute;bottom:10px;left:12px;font:12px monospace;color:#e5ece6;background:#0009;padding:4px 7px}
+#d .ghostReview{background:#202422;color:#e9e8e3;padding:14px 16px;line-height:1.65;border-radius:10px;margin-bottom:12px}
+#d .ghostReview small{display:block;color:#a3aba4;margin-bottom:6px}
+#d .ghostReview p{margin:6px 0}
+#d .ghostReview b{font-weight:500;color:#f0b3a0}
+#d .traceMsg{font-size:13px;color:#adb5af;padding:6px 4px 0;text-align:center}
+#d .traceMsg+button{margin-top:5px}
 </style>
 <dialog closedby="none" id="warning" aria-labelledby="warningTitle" aria-describedby="warningText warningTips">
 <h2 id="warningTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v5m0 3v.1"/></svg>惊吓预警</h2>
@@ -162,7 +178,15 @@ h.querySelector('h1').textContent=late?'深夜拼单':'春日鲜果节'
 h.querySelector('.sub').textContent=late?'红色电话机 · 已送到门口':'丹东红颜草莓 · 产地直发'
 h.querySelector('strong').innerHTML=late?'<small>¥ </small>69.9':'<small>¥ </small>15.8'
 h.querySelector('button').textContent=late?'查看订单　›':'立即抢购　›'
-h.onclick=()=>late?resume():detail(0)
+h.onclick=()=>late?otherBuyer():detail(0)
+if(late){
+ h.querySelector('h1').textContent='昨天买过'
+ h.querySelector('.sub').textContent='我的评价　·　商家刚刚回复了你'
+ h.querySelector('strong').textContent='03:14'
+ h.querySelector('button').textContent='查看买家秀　›'
+ h.querySelector('img').src=images[11]
+ $('q').placeholder='最近搜索　床底下能藏几个人'
+}
 $('trace').hidden=!stage&&!arrived
 $('trace').textContent='消息中心　·　'+progress[stage]+'　›'
 document.title=late?'(1) 你家里有人 · 拼多多':'拼多多 · 限时秒杀'
@@ -264,11 +288,33 @@ const btn=(label,action,alt=false)=>'<button class="wide '+(alt?'outline':'red')
 const bubble=(s,m=false)=>'<div class="bubble '+(m?'me':'')+'">'+(m?'':img(7))+'<span>'+s+'</span></div>'
 function detail(i){
 let [name,p,c,b,,review]=goods[i]
-if(i===2&&stage>=5)return resume()
+if(i===2&&stage>=5)return otherBuyer()
 show('商品详情',img(i,'pic')+'<div class=pad><div class=cost>¥'+p+'<span>已拼'+c+'件</span></div><b>'+name+'</b><p>包邮　·　48小时内发货　·　退货包运费</p><div class=review><small>匿名买家　昨天</small>'+review+'</div>'+btn('¥'+p+'　参与拼单','join('+i+')')+'</div>')}
 function join(i){clearDelivery();waitingForReturn=!arrived&&!stage;order=i;save();show('拼单成功','<div class=pad>'+goods[i][0]+'<p>配送地址　槐荫里 4 栋 414 室</p><div class=review>预计明天发货，发货后可在个人中心查看物流。</div>'+btn('继续逛逛','closeD()')+'</div>')}
 const row=(i,title,sub,action)=>'<button class=record onclick="'+action+'">'+img(i)+'<span>'+title+'<small>'+sub+'</small></span>›</button>'
-function orders(){show('个人中心','<div class=pad><b>我的订单</b><p>收货地址　槐荫里 4 栋 414 室</p>'+(order>=0?row(order,goods[order][0],'待发货','detail('+order+')'):'')+row(8,'家用毛巾套装','已签收　今天 16:31','other(0)')+row(1,'小狗毛绒棉拖鞋','已签收　今天 18:15','other(1)')+btn(stage?progress[stage]:'消息中心','resume()')+btn('地址包裹记录','parcels()',true)+'</div>')}
+function otherBuyer(){
+ const id=order>=0?order:0
+ const comments=[
+ '洗了两颗放在床头。早上起来，两个草莓蒂都在我嘴里。',
+ '半夜听见它拖着鞋走来走去。早上两只鞋都在床底下，鞋尖冲着我。',
+ '铃响的时候把线拔了。听筒里的人说，这下就剩咱俩了。',
+ '一个人吃刚好。昨晚多下了双筷子，早上有一双洗好了。',
+ '我剥一个，它就在床底下剥一个。我停了半天，它那边还剩半个。',
+ '左耳有杂音，像有人在喘气。摘了左边，声音还在左边。',
+ '猫死活不肯进去。今天拆开洗，里面有一圈小孩的牙印。',
+ '昨天插了十支。睡醒少了一支，枕头底下摸到一截湿的花梗。',
+ '晚上洗完脸晾在浴室。半夜翻了个身，脸又擦了一遍。'
+ ]
+ show('我的评价', '<div class=pad><div class=ghostReview><small>本人　·　昨天 03:14　★★★★★</small>'+goods[id][0]+'<p>'+comments[id]+'</p><div class=proof>'+img(11)+'<small>买家秀　1 / 1</small></div><div id=extraReview></div></div>'+btn('返回剧情','resume()',true)+'</div>',true)
+ const pic=d.querySelector('.proof img'),extra=$('extraReview')
+ function append(line){const p=document.createElement('p');p.textContent=line;extra.append(p);d.scrollTop=d.scrollHeight}
+ later(1550,()=>{append('商家回复　亲，您是不是传错图了？');fx(670,540,.09,.06)})
+ later(4200,()=>{append('本人追评　没传错。麻烦放大看一下柜门中间。');pic.style.transition='transform 4.2s ease-in-out';pic.style.transform='scale(5.2)'})
+ later(8550,()=>{append('商家回复　柜子里那位是您吗？')})
+ later(11300,()=>{append('本人追评　是。');knock(-.75)})
+ later(13600,()=>{append('本人追评　能帮我问问，拍照的是谁吗？');fx(112,46,2,.16)})
+}
+function orders(){show('个人中心','<div class=pad><b>我的订单</b><p>收货地址　槐荫里 4 栋 414 室</p>'+(stage>=5?row(11,'我的评价　·　有新回复','昨天 03:14　来自卧室旧手机','otherBuyer()'):'')+(order>=0?row(order,goods[order][0],'待发货','detail('+order+')'):'')+row(8,'家用毛巾套装','已签收　今天 16:31','other(0)')+row(1,'小狗毛绒棉拖鞋','已签收　今天 18:15','other(1)')+btn(stage?progress[stage]:'消息中心','resume()')+btn('地址包裹记录','parcels()',true)+'</div>')}
 function doneReading(key){
  const length=scripts[key]().length
  return (clue.read?.[key]||0)>=length||Object.values(clue.logs||{}).some(log=>log.some(([id])=>id===key+':'+(length-1)))
@@ -475,6 +521,13 @@ function align(){if(follow)feed.scrollTop=feed.scrollHeight}
 down.onclick=()=>{follow=true;align();down.hidden=true}
 function finishTurn(){
 choices.innerHTML=actions
+if(key==='second'&&next<0&&stage===5){
+ const prompt=document.createElement('div')
+ prompt.className='traceMsg'
+ prompt.textContent='我的评价　·　昨天 03:14　来自卧室旧手机'
+ choices.prepend(prompt)
+ prompt.insertAdjacentHTML('afterend',btn('查看我的评价　·　附图','otherBuyer()',true))
+}
 align()
 if(next>=0){
 const send=$('sendLine')
@@ -643,9 +696,25 @@ function doorEvents(){clue.step='';remember();advance(4);show('414 智能门铃'
 function still(i){show('门铃快照',camera(9,i?'18:31:04':'18:24:06')+'<div class=pad>'+(i?'小满　“都过了五分钟了，箱子怎么还在？”':'小满　“这张和我妹发来的一样。你再往后翻两分钟呢？”')+btn(nextScene()[0],'advanceStory()')+btn('返回事件记录','doorEvents()',true)+'</div>')}
 
 function camera(n,id){return '<div class=cam>'+img(n)+'<span class=live>REC</span><label>'+id+'</label></div>'}
+function followFace(cam,offset=0){
+ const gap=document.createElement('i'),box=document.createElement('i')
+ gap.className='emptyGap';box.className='detect';cam.append(gap,box)
+ const cue=(ms,fn)=>later(offset+ms,()=>{if(cam.isConnected&&d.open)fn()})
+ function locate(position,tag){
+  box.className='detect '+position;box.dataset.tag=tag;box.style.opacity=1
+ }
+ cue(370,()=>locate('','人脸 01'))
+ cue(1240,()=>{gap.style.opacity=1;box.style.opacity=0})
+ cue(1370,()=>{gap.style.opacity=0})
+ cue(1830,()=>{gap.style.opacity=1;fx(110,45,1.8,.15,'sine',-.7)})
+ cue(2640,()=>locate('near','人脸 01　床沿'))
+ cue(4500,()=>{box.style.opacity=0;fx(390,110,.85,.16,'noise',-.95)})
+ cue(5560,()=>{locate('closer','距离过近');fx(88,49,2,.13)})
+ cue(7500,()=>{box.style.opacity=0;gap.style.opacity=0})
+}
 function archive(){clue.step="";remember();advance(5);show('414 门铃　·　事件回放',camera(9,'门外　18:26:01')+'<div class=pad><div id=beats>小满　你看门把手那儿。</div><div id=replayMenu></div></div>',true);play()}
 function play(){
-let a=d.querySelector('img'),caption=$('beats')
+let a=d.querySelector('img'),caption=$('beats');followFace(a.parentElement,7350)
 fx(77,39,9,.18)
 ;[850,1150,1450,3370,3690].forEach((t,i)=>later(t,()=>{
 knock(i<3?-.7:.65)
@@ -670,7 +739,7 @@ const under=$('under')
 ;['卧室分机　·　等待接听','卧室分机　·　背景音转写','通话转写　「喂？」','通话转写　「嘘。小点声。」','通话转写　「柜子里那个还在敲。」','通话转写　「我在床底下回了两下。」','通话转写　「现在呢？」','通话转写　「现在不用喊了。」','通话转写　「我看得见他选哪个。」'].forEach((line,i)=>later(i*2300,()=>{under.textContent=line;if(i===5){knock(-.85);later(270,()=>knock(-.85))}}))
 for(let i=0;i<5;i++)for(let j=0;j<8;j++)later(200+i*2600+j*99,()=>{fx(980,955,.19,.18,'triangle');fx(1340,1310,.17,.09)})}
 function answer(){show('通话中　00:01',camera(11,'CAM 02　卧室')+'<div class=pad id=voice>听筒里传来布料摩擦的声音。</div>',true);fx(900,2100,3,.28,'noise',-.85);later(1700,()=>{$('voice').textContent='「你把手机拿远一点。」';fx(600,1800,2,.3,'noise',.9)});later(3650,()=>{d.querySelector('img').style.filter='brightness(.08)';$('voice').textContent='「挡着我看你了。」'});later(4450,()=>jump(1))}
-function reject(){clue.step='reject';remember();show('卧室　·　实时画面','<div class=pad>铃声还在响，听着像是从衣柜里传出来的。'+camera(11,'CAM 02　卧室')+btn('打开衣柜看看','jump(2)')+btn('不开门，请周师傅取回错寄件','safe()',true)+'</div>',true);later(1100,()=>knock(.8));later(1450,()=>knock(.8))}
+function reject(){clue.step='reject';remember();show('卧室　·　实时画面','<div class=pad>铃声还在响，听着像是从衣柜里传出来的。'+camera(11,'CAM 02　卧室')+btn('打开衣柜看看','jump(2)')+btn('不开门，请周师傅取回错寄件','safe()',true)+'</div>',true);followFace(d.querySelector('.cam'));later(1100,()=>knock(.8));later(1450,()=>knock(.8))}
 function safe(){
  clue.step='safe';remember();show('周师傅　·　通话中',camera(9,'414 门外　实时')+'<div class=pad id=voice>「我刚进单元门。你别出来，我上楼拿。」</div>',true)
  later(1900,()=>{$('voice').textContent='电梯里传来一声提示音。「四楼，到了。」';knock(-1)})
