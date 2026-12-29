@@ -459,7 +459,7 @@ function transcript(who){
  }
  return clue.logs[who]
 }
-function thread(key,who,lines,opts,night=false){
+function thread(key,who,lines,opts,night=stage>=5){
 if(['comparePics','truth','echoes'].includes(key)&&!clue.read?.[key]&&!clue.sent?.[key]&&!clue.chosen?.[key]){
  lines[0]=[-1,lines[0][1]]
 }
@@ -644,7 +644,7 @@ if(stage>=2)rows+=row(9,'周师傅　·　派送员',clue.driver?'已保存通�
 if(stage>=3)rows+=row(7,'小满　·　聊天截图','查看聊天附件','mediaLog()')
 if(stage>=4)rows+=row(9,'414 智能门铃','查看各时段记录','doorEvents()')
 if(clue.seen)rows+=row(11,'门铃关联设备','卧室旧手机 · 在线','second()')
-show('消息记录','<div class=pad>'+pending+rows+btn(nextScene()[0],'resumeChat()')+'</div>')}
+show('消息记录','<div class=pad>'+pending+rows+btn(nextScene()[0],'resumeChat()')+'</div>',stage>=5)}
 function courier(){
 thread('courier',1,scripts.courier(),[['为什么像回放？','driverLog(true)'],[nextScene()[0],'advanceStory()']])}
 function driverLog(direct=false){
@@ -665,7 +665,7 @@ function comparePics(){advance(4);thread('comparePics',0,scripts.comparePics(),[
 function echoes(){advance(4);thread('echoes',0,scripts.echoes(),[['查看门铃记录','archive()'],['问问周师傅听见了什么','courier()']])}
 function mediaLog(){if(!clue.logs?.[0]?.some(([,x])=>Array.isArray(x)&&x[0]===8))return incoming();
 let files=(clue.logs?.[0]||[]).filter(([,x])=>Array.isArray(x)&&x[0]===8)
-show('小满　·　聊天附件','<div class="pad chat">'+files.map(([,x])=>fileBubble(x[1])).join('')+btn(nextScene()[0],'advanceStory()')+(stage>=4&&!clue.echo?btn('核对敲门声','echoes()',true):'')+'</div>')
+show('小满　·　聊天附件','<div class="pad chat">'+files.map(([,x])=>fileBubble(x[1])).join('')+btn(nextScene()[0],'advanceStory()')+(stage>=4&&!clue.echo?btn('核对敲门声','echoes()',true):'')+'</div>',stage>=5)
 }
 
 function second(){
