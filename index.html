@@ -101,6 +101,14 @@ background:var(--option-bg);color:var(--option-fg)!important;border:1px solid va
 #d #ping .newMsg:hover{--option-bg:#ffe2e2}
 .urgentDot::before{margin-right:9px;vertical-align:2px}
 #d .urgentDot{color:#ff767c}
+
+#d:has(#under) .pic{height:clamp(96px,26dvh,255px);object-fit:cover}#d #under{min-height:3.6em}#d #afterword{min-height:3.6em}#d .otherEnd{font-size:13px;line-height:1.65;color:#bdc3bd;letter-spacing:.04em;padding:5px 0 7px;border-bottom:1px solid #ffffff19}
+.otherEnd b{font-weight:400;color:#eceae0}
+#d .imprint{font:14px/1.8 monospace;letter-spacing:.06em;color:#bfc7bd;white-space:pre-line;margin:12px 0}
+#d .imprint::after{content:'▏';animation:caret 1.4s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
+#d .seam{display:inline-block;transform:translateY(2px) scaleY(1.15);letter-spacing:.12em;text-shadow:1px 0 #b14949}
+@media(prefers-reduced-motion:reduce){#d .imprint::after{animation:none}}
 </style>
 <dialog closedby="none" id="warning" aria-labelledby="warningTitle" aria-describedby="warningText warningTips">
 <h2 id="warningTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v5m0 3v.1"/></svg>惊吓预警</h2>
@@ -286,7 +294,7 @@ driverLog:()=>[[-2,'为什么像回放？'],'你看，我把两段通话记录�
 incoming:()=>([[9,'今天　18:36'],(clue.line||'').includes('不方便')?'要是有人说来取件，先别开门。':'等等，先别开门，尾号不用看了。','我妹也给我发了张照片。',[8,'p0'],'你看，连箱子歪的角度都一样。','她六点十九发的图，可周师傅六点二十四才送到啊。']),
 comparePics:()=>([[-2,'你妹怎么比快递员还早到？'],'她在那附近上班，我以为她下班顺路去了一趟。','等下，我问问她。',[9,'两分钟后'],'她说她就在4栋楼下等车，连单元门都没进。','她非说是我发的图，还截给我看了。',[8,'p1'],[-1,'你俩手机上，怎么都是对方发的照片？'],'我也想不通。她刚又翻了下通话记录。','六点二十六，有人用我的号打给她，叫她上414拿箱子。','她没上去。你家门铃能看那一分钟的回放吗？']),
 echoes:()=>([[-2,'她怎么知道电话是你打的？'],'她说刚接起来，听筒里就传来三下敲门声。','隔了一小会儿，又敲了两下。','小时候我晚自习回来怕吵醒我妈，就这么敲，让她悄悄给我开门。','所以她一听就问，姐，你又回414了？','可我那会儿在自己家揉面，手机搁客厅充电呢。','有一回店里两部电话同时响，接起来也是这几下。我妈把两个听筒扣在一起，声音才停。']),
-second:()=>([[9,'卧室旧手机已加入家庭监控　设备名：小满的旧手机'],[-1,'门铃画面怎么跳到卧室了？柜子里有台手机？'],'嗯。',[-1,clue.sent?.closet?'你刚不是说你妹拿走了？':'那是谁在用这台手机？'],'你开一下柜门。太黑了。',[-1,'你在用哪台手机跟我说话？'],[9,'卧室旧手机　·　同步消息'],[4,clue.line],[9,'这条消息和你刚才发给小满的一模一样。']]),
+second:()=>([[9,'卧室旧手机已加入家庭监控　设备名：小满的旧手机'],[-1,'门铃画面怎么跳到卧室了？柜子里有台手机？'],'嗯。',[-1,clue.sent?.closet?'你刚不是说你妹拿走了？':'那是谁在用这台手机？'],'你开一下柜门。太黑了。',[-1,'你在用哪台手机跟我说话？'],[9,'卧室旧手机　·　聊天记录恢复中'],[4,clue.line],[9,'发送时间　昨天 03:14'],[4,'原来是那儿响啊。我昨晚找了半天。'],[4,'原来是我响啊。'],[4,'你昨晚找了半天。'],[4,'差一点就找到我了。']]),
 real:()=>([[9,'房东留的号码　·　通话转写'],'喂？取件的师傅吗？',[-1,'我是现在住414的。你刚才让我开衣柜。'],'等下，我把火关了。豆豆下去，烫！','……你说衣柜？你加的是群里那个郁金香头像吧？',[-1,'对，她说是以前住414的。'],'她有没有跟你提过揉面的事？我妈走那天，我两手都是面，没接到她最后一通电话。','后来店里那台电话响了。我总想着，再听一句也行。到最后，我那些年说过的话，它比我记得还清楚。','我搬走那天把旧手机锁柜子里了。那手机还登着我的号。我怕它找我，又舍不得把我妈最后那条消息删了。']),
 truth:()=>([[-2,'你知道它在找下一个人？'],'我搬走前把电话送回店里，连线都剪了。我妹昨天给我看了聊天记录。是我叫她寄回去的。可我压根没发过。','你开门了吗？',[-1,'我没动。门铃拍到有人从里面开了门。'],'我搬走那天，也看见一个我站在门口送我。她还说，路上慢点。','我一直没敢问我妹，那天去车站接我的时候，她接到的是哪一个。',[9,'呼叫等待　·　卧室分机'],[4,'能不能帮我找个快递？']])}
 if(!clue.chatVersion){
@@ -354,6 +362,16 @@ if(!clue.photoBridgeV2){
  }
  clue.photoBridgeV2=true
  remember()
+}
+if(!clue.dreadV1){
+ const log=clue.logs?.[0],rows=scripts.second()
+ for(const entry of log||[])if(['second:6','second:8'].includes(entry[0]))entry[1]=rows[Number(entry[0].slice(7))]
+ if(clue.read?.second===9&&(stage>=6||clue.read?.real)){
+  const at=log?.findIndex(([id])=>id==='second:8')
+  if(at>=0)log.splice(at+1,0,...rows.slice(9).map((row,i)=>['second:'+(9+i),row]))
+  clue.read.second=rows.length
+ }
+ clue.dreadV1=true;remember()
 }
 function transcript(who){
  clue.logs??={}
@@ -434,6 +452,18 @@ function finishTurn(){
 choices.innerHTML=actions
 align()
 if(next>=0){
+const send=$('sendLine')
+if(key==='second'&&next===5){
+ const remote=document.createElement('div')
+ remote.className='otherEnd'
+ choices.prepend(remote)
+ const report=text=>{remote.textContent=text;align()}
+ report('卧室旧手机　·　正在同步草稿')
+ later(750,()=>{if(send.isConnected){report('卧室旧手机　·　已读你的草稿');knock(.85)}})
+ later(3200,()=>{if(send.isConnected)report('卧室旧手机　·　「你怎么还不发？」')})
+ later(7900,()=>{if(send.isConnected)report('卧室旧手机　·　「我都读完了。」')})
+ align()
+}
 $('sendLine').onclick=()=>{
 clue.sent??={}
 clue.sent[key]=next+1
@@ -468,7 +498,7 @@ function deliver(){
   return
  }
  const message=typeof item==='string'?item:item[1]
- const indicator=key==='real'||key==='truth'?'通话转写中':sender===4?'正在同步':'正在输入'
+ const indicator=key==='second'&&cursor>=10?'你正在输入':key==='real'||key==='truth'?'通话转写中':sender===4?'正在同步':'正在输入'
  feed.insertAdjacentHTML('beforeend',say(sender,''))
  const part=feed.lastElementChild.querySelector('span')
  part.className='thinking'
@@ -478,6 +508,11 @@ function deliver(){
  later(wait,()=>{
   part.className=''
   part.textContent=message
+  if(key==='second'&&cursor===10){
+   part.innerHTML='原来是<span class="seam" style="padding:0;background:none">我</span>响啊。'
+   fx(98,42,2,.13,'sine',-.75)
+  }
+  if(key==='second'&&cursor===12)knock(.85)
   align()
   markRead()
   later(450+Math.random()*350,deliver)
@@ -583,7 +618,7 @@ function doorEvents(){clue.step='';remember();advance(4);show('414 智能门铃'
 function still(i){show('门铃快照',camera(9,i?'18:31:04':'18:24:06')+'<div class=pad>'+(i?'小满　“都过了五分钟了，箱子怎么还在？”':'小满　“这张和我妹发来的一样。你再往后翻两分钟呢？”')+btn(nextScene()[0],'advanceStory()')+btn('返回事件记录','doorEvents()',true)+'</div>')}
 
 function camera(n,id){return '<div class=cam>'+img(n)+'<span class=live>REC</span><label>'+id+'</label></div>'}
-function archive(){clue.step="";remember();advance(5);show('414 门铃　·　事件回放',camera(9,'门外　18:26:01')+'<div class=pad id=beats>小满　你看门把手那儿。</div>',true);play()}
+function archive(){clue.step="";remember();advance(5);show('414 门铃　·　事件回放',camera(9,'门外　18:26:01')+'<div class=pad><div id=beats>小满　你看门把手那儿。</div><div id=replayMenu></div></div>',true);play()}
 function play(){
 let a=d.querySelector('img'),caption=$('beats')
 fx(77,39,9,.18)
@@ -597,12 +632,17 @@ if(i===3)caption.textContent='[敲门声又响了]'
 if(i===4)caption.textContent=clue.echo?'小满　又是两下。跟我妹在电话里听到的一样。':'[停了一会儿，又敲了两下]'
 }))
 later(5280,()=>{a.src=images[10];caption.textContent='[门从里面开了]'})
-later(7350,()=>{a.src=images[11];d.querySelector('label').textContent='CAM 02　卧室　实时';fx(2100,140,.8,.32,'noise');caption.textContent='设备已连接　·　小满的旧手机。画面来自卧室。';d.scrollTop=d.scrollHeight})
-later(9500,()=>{clue.watched=true;remember();caption.innerHTML+=btn(nextScene()[0],'advanceStory()')+btn('查看其他时段','doorEvents()',true);d.scrollTop=d.scrollHeight})
+later(7350,()=>{a.src=images[11];d.querySelector('label').textContent='CAM 02　卧室　实时';fx(2100,140,.8,.32,'noise');caption.textContent='小满的旧手机　·　卧室　｜　正在识别声音'
+;[0,310,620].forEach(t=>later(t,()=>knock(.8)))
+later(1150,()=>{caption.textContent='[衣柜里面敲了三下]'})
+later(1850,()=>{caption.textContent='[衣柜里面敲了三下]　[床底下回了两下]';knock(-.9);later(255,()=>knock(-.9))});d.scrollTop=d.scrollHeight})
+later(9500,()=>{clue.watched=true;remember();$('replayMenu').innerHTML=btn(nextScene()[0],'advanceStory()')+btn('查看其他时段','doorEvents()',true);d.scrollTop=d.scrollHeight})
 }
 
 
-function ring(){clue.step='';remember();advance(6);show('<span class=urgentDot>来电　·　卧室分机</span>',img(2,'pic')+'<div class=pad><div class=hint>林小满　·　通话保持中</div>「别应声。你听，铃声从哪儿传出来的？」<br>手机屏幕上多了一行小字。<p>上次通话　今天　18:26</p>'+btn('接听','answer()')+btn('挂断，先别开门','reject()',true)+(clue.driver&&clue.echo?btn('合并通话，用派送录音接听','loopCall()',true):btn('查找可用的通话记录','notes()',true))+'</div>',true)
+function ring(){clue.step='';remember();advance(6);show('<span class=urgentDot>来电　·　卧室分机</span>',img(2,'pic')+'<div class=pad><div class=hint>林小满　·　通话保持中</div>「别应声。你听，铃声从哪儿传出来的？」<br>手机屏幕上多了一行小字。<p>上次通话　今天　18:26</p><div class=imprint id=under>卧室分机　·　等待接听</div>'+btn('接听','answer()')+btn('挂断，先别开门','reject()',true)+(clue.driver&&clue.echo?btn('合并通话，用派送录音接听','loopCall()',true):btn('查找可用的通话记录','notes()',true))+'</div>',true)
+const under=$('under')
+;['卧室分机　·　等待接听','卧室分机　·　背景音转写','通话转写　「喂？」','通话转写　「嘘。小点声。」','通话转写　「柜子里那个还在敲。」','通话转写　「我在床底下回了两下。」','通话转写　「现在呢？」','通话转写　「现在不用喊了。」','通话转写　「我看得见他选哪个。」'].forEach((line,i)=>later(i*2300,()=>{under.textContent=line;if(i===5){knock(-.85);later(270,()=>knock(-.85))}}))
 for(let i=0;i<5;i++)for(let j=0;j<8;j++)later(200+i*2600+j*99,()=>{fx(980,955,.19,.18,'triangle');fx(1340,1310,.17,.09)})}
 function answer(){show('通话中　00:01',camera(11,'CAM 02　卧室')+'<div class=pad id=voice>听筒里传来布料摩擦的声音。</div>',true);fx(900,2100,3,.28,'noise',-.85);later(1700,()=>{$('voice').textContent='「你把手机拿远一点。」';fx(600,1800,2,.3,'noise',.9)});later(3650,()=>{d.querySelector('img').style.filter='brightness(.08)';$('voice').textContent='「挡着我看你了。」'});later(4450,()=>jump(1))}
 function reject(){clue.step='reject';remember();show('卧室　·　实时画面','<div class=pad>铃声还在响，听着像是从衣柜里传出来的。'+camera(11,'CAM 02　卧室')+btn('打开衣柜看看','jump(2)')+btn('不开门，请周师傅取回错寄件','safe()',true)+'</div>',true);later(1100,()=>knock(.8));later(1450,()=>knock(.8))}
@@ -617,7 +657,14 @@ function complete(n){clue.step='';remember();ending=n;advance(7);finish()}
 function finish(){
 let [title,t]=[[],['本人签收','听筒里的人先开了口。<br>「'+clue.line+'」<p>你咬住舌头。那头传来一声轻轻的吸气声。你尝到了铁锈味。</p>门铃通知弹了出来。<p>18:52　住户已离开。</p>你还坐在床边。窗外有人用你的声音跟楼下卖水果的说，今天不买了。'],['旧机换新','抽屉里的旧手机还亮着。<p>屏幕上正打着一行字。你每眨一次眼，输入框里就多一个字。</p>「你好呀，之前住414的。」<p>你按住删除键。衣柜外面，有人把抽屉推进去了。</p>从门缝往外看，你终于知道卧室那台手机拍出来的画面为什么总是歪的了。你得把脸贴在木板上，才看得见门口。'],['退件成功','手机刚弹出「包裹已取回」，周师傅就发来一条消息。<p>「我还在楼下等电梯。刚才谁用我的号给你打电话了？」</p>你点开门铃。箱子还在门口。电梯停在四楼，门开着，里面一个人也没有。<p>周师傅正在输入……</p>「厨房窗户底下那个阀记得拧紧，晚上老滴水。」'],
 ['无人接听','卧室里的手机断了线。小满没挂。你们隔着电话听了半天，最后她小声说了句，面都发酸了。<p>第二天，周师傅来取箱子。你们当面拆开，里面只有一根盘得整整齐齐的电话线。</p>搬走那天，你往厨房窗台上放了条干毛巾。<p>楼下有人喊你慢点。</p>你没回头。']][ending]
-show('通话结束','<div class=end>结局　0'+ending+' / 04<h2>'+title+'</h2>'+t+'<p>· · ·</p>'+btn('回到来电','retry()')+btn('重新开始','reset()',true)+'</div>',true)}
+show('通话结束','<div class=end>结局　0'+ending+' / 04<h2>'+title+'</h2>'+t+'<div class=imprint id=afterword></div><p>· · ·</p>'+btn('回到来电','retry()')+btn('重新开始','reset()',true)+'</div>',true)
+const tail=$('afterword')
+const trace=[[],['门铃　·　人脸识别成功','住户已返回。　1 人','住户已返回。　2 人','住户已返回。　3 人','门口还有 1 人未识别。'],['草稿　·　未发送','我在柜子里。','我在柜子里。你能不能','我在柜子里。你能不能别学我说话。','对方正在删除你的草稿……','你好呀，我叫小满，之前租的414。'],['周师傅撤回了一条消息','周师傅　不好意思，发错人了。','周师傅　我刚把你送哪儿了？'],['未接来电　·　旧住址','留言转写　「走慢点。」','留言转写　「我穿个鞋。」']][ending]
+trace.forEach((line,i)=>later(2100+i*1950,()=>{
+ tail.textContent=ending===1?trace.slice(Math.max(0,i-1),i+1).join('\n'):line
+ if(i===trace.length-1)fx(115,48,1.2,.1,'sine',.85)
+}))
+}
 function retry(){stage=6;ending=0;clue.step='';ring()}
 window.addEventListener('load',()=>{for(const src of images){const pic=new Image();pic.fetchPriority='low';pic.src=src}},{once:true})</script></html>
 
